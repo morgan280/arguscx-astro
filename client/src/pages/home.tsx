@@ -22,29 +22,29 @@ export default function Home() {
       </div>
 
       {/* Main Content Container */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 h-full items-center">
+      <div className="relative z-30 w-full max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 h-full items-center pointer-events-none">
         
         {/* Left Side (Blue/Tech) */}
         <div 
-            className="h-full flex flex-col justify-center items-center md:items-start p-8 md:p-16 relative group cursor-pointer border-r border-white/5"
+            className="h-full flex flex-col justify-center items-center md:items-start p-8 md:p-16 relative group cursor-pointer pointer-events-auto"
             onMouseEnter={() => setHoveredSide("blue")}
             onMouseLeave={() => setHoveredSide(null)}
             onClick={() => setLocation("/experience-blue")}
         >
-            <div className={`absolute inset-0 bg-blue-500/5 transition-opacity duration-500 ${hoveredSide === 'blue' ? 'opacity-100' : 'opacity-0'}`}></div>
+            <div className={`absolute inset-0 transition-opacity duration-500 ${hoveredSide === 'blue' ? 'opacity-100' : 'opacity-0'}`}></div>
             
             <motion.div 
                 className="relative z-10 text-center md:text-left"
                 animate={{ scale: hoveredSide === 'blue' ? 1.05 : 1, x: hoveredSide === 'blue' ? 20 : 0 }}
                 transition={{ duration: 0.4 }}
             >
-                <h2 className={`text-4xl md:text-6xl font-heading font-black mb-4 transition-colors duration-300 ${hoveredSide === 'blue' ? 'text-cyan-400' : 'text-gray-500'}`}>
+                <h2 className={`text-4xl md:text-6xl font-heading font-black mb-4 transition-colors duration-300 drop-shadow-2xl ${hoveredSide === 'blue' ? 'text-cyan-400' : 'text-gray-500'}`}>
                     PURE<br/>VELOCITY
                 </h2>
-                <p className="text-gray-400 max-w-sm mb-8">
+                <p className="text-gray-300 font-medium max-w-sm mb-8 drop-shadow-md bg-black/30 backdrop-blur-sm p-4 rounded-lg border border-white/5">
                     The AI advantage. Speed, precision, and infinite scalability.
                 </p>
-                <div className={`flex items-center text-cyan-400 font-mono text-sm tracking-widest transition-opacity duration-300 ${hoveredSide === 'blue' ? 'opacity-100' : 'opacity-0'}`}>
+                <div className={`flex items-center text-cyan-400 font-mono text-sm tracking-widest transition-opacity duration-300 bg-black/50 px-4 py-2 rounded-full inline-flex border border-cyan-500/30 ${hoveredSide === 'blue' ? 'opacity-100' : 'opacity-0'}`}>
                     ENTER SYSTEM <ChevronRight className="ml-2 w-4 h-4 animate-pulse" />
                 </div>
             </motion.div>
@@ -52,25 +52,25 @@ export default function Home() {
 
         {/* Right Side (Red/Human) */}
         <div 
-            className="h-full flex flex-col justify-center items-center md:items-end p-8 md:p-16 relative group cursor-pointer border-l border-white/5"
+            className="h-full flex flex-col justify-center items-center md:items-end p-8 md:p-16 relative group cursor-pointer pointer-events-auto"
             onMouseEnter={() => setHoveredSide("red")}
             onMouseLeave={() => setHoveredSide(null)}
             onClick={() => setLocation("/experience-red")}
         >
-            <div className={`absolute inset-0 bg-red-500/5 transition-opacity duration-500 ${hoveredSide === 'red' ? 'opacity-100' : 'opacity-0'}`}></div>
+            <div className={`absolute inset-0 transition-opacity duration-500 ${hoveredSide === 'red' ? 'opacity-100' : 'opacity-0'}`}></div>
             
             <motion.div 
                 className="relative z-10 text-center md:text-right"
                 animate={{ scale: hoveredSide === 'red' ? 1.05 : 1, x: hoveredSide === 'red' ? -20 : 0 }}
                 transition={{ duration: 0.4 }}
             >
-                <h2 className={`text-4xl md:text-6xl font-heading font-black mb-4 transition-colors duration-300 ${hoveredSide === 'red' ? 'text-orange-500' : 'text-gray-500'}`}>
+                <h2 className={`text-4xl md:text-6xl font-heading font-black mb-4 transition-colors duration-300 drop-shadow-2xl ${hoveredSide === 'red' ? 'text-orange-500' : 'text-gray-500'}`}>
                     RADICAL<br/>EMPATHY
                 </h2>
-                <p className="text-gray-400 max-w-sm ml-auto mb-8">
+                <p className="text-gray-300 font-medium max-w-sm ml-auto mb-8 drop-shadow-md bg-black/30 backdrop-blur-sm p-4 rounded-lg border border-white/5">
                     The human touch. Judgment, connection, and strategic insight.
                 </p>
-                <div className={`flex items-center justify-end text-orange-500 font-sans text-sm tracking-widest transition-opacity duration-300 ${hoveredSide === 'red' ? 'opacity-100' : 'opacity-0'}`}>
+                <div className={`flex items-center justify-end text-orange-500 font-sans text-sm tracking-widest transition-opacity duration-300 bg-black/50 px-4 py-2 rounded-full inline-flex border border-orange-500/30 ${hoveredSide === 'red' ? 'opacity-100' : 'opacity-0'}`}>
                     CONNECT NOW <ChevronLeft className="ml-2 w-4 h-4 animate-pulse" />
                 </div>
             </motion.div>
