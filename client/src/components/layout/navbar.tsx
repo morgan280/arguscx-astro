@@ -19,8 +19,7 @@ export default function Navbar() {
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <Link href="/">
           <a className="flex items-center space-x-2 font-bold text-2xl font-heading tracking-tighter">
-            <img src="/images/wkm-logo-transparent.png" alt="WKM Logo" className="h-8 w-auto" />
-            <span className="text-foreground sr-only">WKM</span>
+            <span className="text-primary">WKM</span>
           </a>
         </Link>
 
