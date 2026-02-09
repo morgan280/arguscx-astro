@@ -117,7 +117,7 @@ export default function Home() {
       <section className="py-24 bg-muted/30" id="how-it-works">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4">Why WNC/AI Beats Traditional VAs</h2>
+            <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4">Why WKM Beats Traditional VAs</h2>
             <p className="text-lg text-muted-foreground">Stop waiting for humans to do robot work. We combine the best of both worlds.</p>
           </div>
 
@@ -160,12 +160,12 @@ export default function Home() {
               </ul>
             </div>
 
-            {/* The WNC/AI Way */}
+            {/* The WKM Way */}
             <div className="bg-white dark:bg-card p-8 rounded-2xl border-2 border-primary/20 shadow-xl relative overflow-hidden">
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-secondary"></div>
               <h3 className="text-xl font-bold mb-6 flex items-center text-primary">
                 <Zap className="w-5 h-5 mr-2 fill-primary" />
-                WNC/AI Human-Agent Teams
+                WKM Human-Agent Teams
               </h3>
               <ul className="space-y-6">
                 <li className="flex items-start">

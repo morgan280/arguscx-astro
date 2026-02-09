@@ -8,8 +8,8 @@ export default function Footer() {
           <div className="col-span-1 md:col-span-2">
             <Link href="/">
               <a className="flex items-center space-x-2 font-bold text-2xl font-heading tracking-tighter mb-4">
-                <span className="text-primary">WNC</span>
-                <span className="text-foreground">/AI</span>
+                <img src="/images/wkm-logo-transparent.png" alt="WKM Logo" className="h-8 w-auto" />
+                <span className="text-foreground sr-only">WKM</span>
               </a>
             </Link>
             <p className="text-muted-foreground max-w-sm">
@@ -38,7 +38,7 @@ export default function Footer() {
         </div>
         
         <div className="mt-12 pt-8 border-t flex flex-col md:flex-row justify-between items-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} WNC/AI. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} WKM. All rights reserved.</p>
           <div className="flex space-x-6 mt-4 md:mt-0">
             <a href="#" className="hover:text-foreground">Privacy Policy</a>
             <a href="#" className="hover:text-foreground">Terms of Service</a>

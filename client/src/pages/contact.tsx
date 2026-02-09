@@ -56,7 +56,7 @@ export default function Contact() {
                   <Mail className="w-6 h-6 text-primary mr-4 mt-1" />
                   <div>
                     <p className="font-semibold">Email</p>
-                    <p className="text-muted-foreground">hello@wnc.ai</p>
+                    <p className="text-muted-foreground">hello@wkm.com</p>
                   </div>
                 </div>
                 <div className="flex items-start">
