@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Check, Bot, User, ArrowRight } from "lucide-react";
+import { Bot, User, ArrowRight, Calendar, Calculator, Megaphone, Briefcase, ShoppingCart, Headphones } from "lucide-react";
 import { Link } from "wouter";
 
 export default function Services() {
@@ -9,31 +9,121 @@ export default function Services() {
     {
       title: "Administrative Support",
       description: "Stop drowning in busywork. Let AI handle the routine while humans manage the relationships.",
-      icon: "⚡",
+      icon: <Calendar className="w-8 h-8" />,
       tasks: [
-        { name: "Calendar Management", ai: "Analyzes emails, finds slots, sends invites", human: "Resolves complex conflicts, prioritizes VIPs" },
-        { name: "Email Management", ai: "Filters spam, drafts responses, tags priority", human: "Reviews drafts, handles sensitive replies" },
-        { name: "Data Entry", ai: "Extracts data from docs/images instantly", human: "Verifies exceptions and quality control" },
+        { 
+          name: "Calendar Management", 
+          ai: "Analyzes emails, finds optimal time slots across time zones, sends initial booking options, handles rescheduling.", 
+          human: "Prioritizes based on strategy, handles VIP scheduling personally, resolves complex multi-party conflicts." 
+        },
+        { 
+          name: "Email Management", 
+          ai: "Filters spam, categorizes by priority, drafts responses to routine inquiries, flags urgent items.", 
+          human: "Handles sensitive communications, makes judgment calls on tone, manages relationship-critical emails." 
+        },
+        { 
+          name: "Data Entry", 
+          ai: "Extracts data from docs/images instantly, auto-populates spreadsheets, validates formatting.", 
+          human: "Audits accuracy, handles non-standard formats, makes decisions on ambiguous data." 
+        },
+        { 
+          name: "Travel Arrangements", 
+          ai: "Searches flight options, hotel availability, rental cars, compiles comparison spreadsheets.", 
+          human: "Makes final booking decisions based on preferences, handles changes/cancellations, resolves travel issues." 
+        },
+        { 
+          name: "Document Preparation", 
+          ai: "Formats documents, generates first drafts from templates, checks grammar/spelling.", 
+          human: "Refines messaging, ensures brand consistency, handles complex formatting, makes strategic content decisions." 
+        }
       ]
     },
     {
       title: "Customer Support",
       description: "24/7 response times with the empathy of a real team.",
-      icon: "🎧",
+      icon: <Headphones className="w-8 h-8" />,
       tasks: [
-        { name: "Inbound Queries", ai: "Answers FAQs instantly (shipping, pricing)", human: "Handles angry customers, refunds, complex issues" },
-        { name: "Ticket Routing", ai: "Categorizes and assigns tickets in ms", human: "Oversees ticket flow and team performance" },
-        { name: "Follow-ups", ai: "Schedules and sends satisfaction checks", human: "Analyzes feedback for strategic improvements" },
+        { 
+          name: "Inbound/Outbound Calls", 
+          ai: "Handles common inquiries via chat/email, provides instant answers, routes complex calls intelligently.", 
+          human: "Handles escalations, emotional situations, complex problem-solving, builds customer relationships." 
+        },
+        { 
+          name: "Help Desk Support", 
+          ai: "Troubleshoots common issues, guides through step-by-step fixes, creates tickets automatically.", 
+          human: "Solves novel problems, liaises with technical teams, provides empathetic support for frustrated customers." 
+        },
+        { 
+          name: "Order Processing", 
+          ai: "Processes standard orders, sends confirmations, updates inventory, handles routine refunds.", 
+          human: "Manages exceptions, resolves payment issues, handles high-value or custom orders." 
+        },
+        { 
+          name: "CRM Management", 
+          ai: "Auto-updates customer records, tags conversations, tracks engagement metrics, alerts on churn.", 
+          human: "Manages key accounts personally, strategizes re-engagement, ensures data quality." 
+        }
       ]
     },
     {
-      title: "Sales Operations",
-      description: "Fill your pipeline faster with automated outreach and human closing.",
-      icon: "💼",
+      title: "Marketing Support",
+      description: "Scale your outreach and content without losing your authentic voice.",
+      icon: <Megaphone className="w-8 h-8" />,
       tasks: [
-        { name: "Lead Qualification", ai: "Scrapes data, scores leads based on criteria", human: "Focuses only on high-value qualified calls" },
-        { name: "Outreach", ai: "Personalizes and sends drip campaigns", human: "Takes over when a prospect replies" },
-        { name: "CRM Updates", ai: "Logs all activity automatically", human: "Manages deal strategy and negotiations" },
+        { 
+          name: "Social Media", 
+          ai: "Generates post drafts, schedules optimal posting times, monitors mentions/engagement.", 
+          human: "Approves all posts, handles community engagement, manages brand crises, develops content strategy." 
+        },
+        { 
+          name: "Content Creation", 
+          ai: "Generates first drafts, suggests headlines, optimizes SEO, creates content calendars.", 
+          human: "Refines messaging, ensures thought leadership quality, adapts content to audience." 
+        },
+        { 
+          name: "Email Campaigns", 
+          ai: "Segments audiences, personalizes content at scale, A/B tests subject lines, analyzes performance.", 
+          human: "Develops campaign strategy, writes compelling copy, makes creative decisions." 
+        },
+        { 
+          name: "Market Research", 
+          ai: "Gathers data from multiple sources, compiles competitor analysis, tracks industry trends.", 
+          human: "Analyzes implications, provides strategic recommendations, validates findings." 
+        }
+      ]
+    },
+    {
+      title: "Bookkeeping & Finance",
+      description: "Real-time financial visibility with audit-ready accuracy.",
+      icon: <Calculator className="w-8 h-8" />,
+      tasks: [
+        { 
+          name: "Invoice Management", 
+          ai: "Generates invoices from templates, sends automated reminders, tracks payment status.", 
+          human: "Handles disputed invoices, negotiates payment terms, manages client relationships." 
+        },
+        { 
+          name: "Expense Tracking", 
+          ai: "Categorizes expenses automatically, extracts data from receipts, flags policy violations.", 
+          human: "Reviews anomalies, makes judgment calls on categorization, ensures compliance." 
+        },
+        { 
+          name: "Financial Reporting", 
+          ai: "Generates standard reports, creates visualizations, tracks KPIs, monitors budgets vs. actuals.", 
+          human: "Interprets financial trends, provides strategic recommendations, prepares board-level summaries." 
+        }
+      ]
+    },
+    {
+      title: "Project Management",
+      description: "Keep projects on track with automated coordination and human leadership.",
+      icon: <Briefcase className="w-8 h-8" />,
+      tasks: [
+        { 
+          name: "Task Coordination", 
+          ai: "Creates tasks from emails/meetings, assigns based on workload, sends reminders, tracks progress.", 
+          human: "Prioritizes competing tasks, manages scope changes, resolves blockers, ensures quality outcomes." 
+        }
       ]
     }
   ];
@@ -59,7 +149,7 @@ export default function Services() {
               
               {/* Service Description */}
               <div className="lg:col-span-4 lg:sticky lg:top-24">
-                <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-4xl mb-6">
+                <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-6">
                   {service.icon}
                 </div>
                 <h2 className="text-3xl font-bold font-heading mb-4">{service.title}</h2>
@@ -83,14 +173,14 @@ export default function Services() {
                           <div className="flex items-center mb-3 text-blue-600 dark:text-blue-400 font-semibold text-sm uppercase tracking-wider">
                             <Bot className="w-4 h-4 mr-2" /> AI Agent
                           </div>
-                          <p className="text-foreground/90">{task.ai}</p>
+                          <p className="text-foreground/90 leading-relaxed">{task.ai}</p>
                         </div>
                         {/* Human Column */}
                         <div className="p-6 bg-orange-50/50 dark:bg-orange-950/10">
                           <div className="flex items-center mb-3 text-orange-600 dark:text-orange-400 font-semibold text-sm uppercase tracking-wider">
                             <User className="w-4 h-4 mr-2" /> Human Expert
                           </div>
-                          <p className="text-foreground/90">{task.human}</p>
+                          <p className="text-foreground/90 leading-relaxed">{task.human}</p>
                         </div>
                       </div>
                     </CardContent>
