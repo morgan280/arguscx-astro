@@ -45,8 +45,8 @@ export default function ExperienceBlue() {
             </div>
             
             <h1 className="text-6xl md:text-8xl font-heading font-black mb-8 leading-none">
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-cyan-400 to-white">PURE</span><br />
-              <span className="text-white drop-shadow-[0_0_30px_rgba(6,182,212,0.5)]">VELOCITY</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-cyan-400 to-white">INTELLIGENT</span><br />
+              <span className="text-white drop-shadow-[0_0_30px_rgba(6,182,212,0.5)]">EFFICIENCY</span>
             </h1>
             
             <p className="text-xl md:text-2xl text-blue-200/80 max-w-2xl border-l-2 border-cyan-500/50 pl-6 py-2">

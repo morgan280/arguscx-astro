@@ -45,8 +45,8 @@ export default function ExperienceRed() {
             </div>
             
             <h1 className="text-6xl md:text-8xl font-heading font-black mb-8 leading-none">
-              <span className="text-transparent bg-clip-text bg-gradient-to-l from-red-500 via-orange-400 to-white">RADICAL</span><br />
-              <span className="text-white drop-shadow-[0_0_30px_rgba(249,115,22,0.5)]">EMPATHY</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-l from-red-500 via-orange-400 to-white">AMPLIFIED</span><br />
+              <span className="text-white drop-shadow-[0_0_30px_rgba(249,115,22,0.5)]">HUMAN</span>
             </h1>
             
             <p className="text-xl md:text-2xl text-red-200/80 max-w-2xl ml-auto border-r-2 border-orange-500/50 pr-6 py-2">
