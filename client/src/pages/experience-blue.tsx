@@ -87,7 +87,7 @@ export default function ExperienceBlue() {
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div>
-              <h2 className="text-4xl font-heading font-bold text-white mb-6">The Algorithmic Advantage</h2>
+              <h2 className="text-4xl font-heading font-bold text-white mb-6">The Neural Architecture</h2>
               <div className="space-y-8">
                 <div className="flex gap-4">
                   <div className="w-12 h-12 bg-blue-500/10 border border-blue-500/30 flex items-center justify-center shrink-0">
