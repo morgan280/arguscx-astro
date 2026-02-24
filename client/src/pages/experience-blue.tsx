@@ -88,27 +88,68 @@ export default function ExperienceBlue() {
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div>
               <h2 className="text-4xl font-heading font-bold text-white mb-6">The Neural Architecture</h2>
-              <div className="space-y-8">
+              <div className="space-y-6">
                 <div className="flex gap-4">
-                  <div className="w-12 h-12 bg-blue-500/10 border border-blue-500/30 flex items-center justify-center shrink-0">
-                    <span className="text-cyan-400 font-mono">01</span>
+                  <div className="w-10 h-10 bg-blue-500/10 border border-blue-500/30 flex items-center justify-center shrink-0">
+                    <span className="text-cyan-400 font-mono text-sm">01</span>
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-cyan-100 mb-2">Predictive Modeling</h3>
-                    <p className="text-blue-200/60">Our agents don't just react; they anticipate. Calendar conflicts are resolved before they happen.</p>
+                    <h3 className="text-lg font-bold text-cyan-100 mb-1">Live Intelligence</h3>
+                    <p className="text-blue-200/60 text-sm">The proactive engine in our neural architecture. It delivers zero latency, actionable data to drive operational precision.</p>
                   </div>
                 </div>
+                
                 <div className="flex gap-4">
-                  <div className="w-12 h-12 bg-blue-500/10 border border-blue-500/30 flex items-center justify-center shrink-0">
-                    <span className="text-cyan-400 font-mono">02</span>
+                  <div className="w-10 h-10 bg-blue-500/10 border border-blue-500/30 flex items-center justify-center shrink-0">
+                    <span className="text-cyan-400 font-mono text-sm">02</span>
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-cyan-100 mb-2">Recursive Learning</h3>
-                    <p className="text-blue-200/60">Every interaction refines the model. Your virtual workforce gets smarter with every keystroke.</p>
+                    <h3 className="text-lg font-bold text-cyan-100 mb-1">Connected Data</h3>
+                    <p className="text-blue-200/60 text-sm">A unified intelligence layer synchronizing every interaction, touchpoint and KPI to power a holistic view of your operational outcomes.</p>
+                  </div>
+                </div>
+
+                <div className="flex gap-4">
+                  <div className="w-10 h-10 bg-blue-500/10 border border-blue-500/30 flex items-center justify-center shrink-0">
+                    <span className="text-cyan-400 font-mono text-sm">03</span>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-cyan-100 mb-1">Guided Autonomy</h3>
+                    <p className="text-blue-200/60 text-sm">Self optimizing framework that executes complex tasks within predefined guardrails, ensuring absolute compliance and controlled scaling.</p>
+                  </div>
+                </div>
+
+                <div className="flex gap-4">
+                  <div className="w-10 h-10 bg-blue-500/10 border border-blue-500/30 flex items-center justify-center shrink-0">
+                    <span className="text-cyan-400 font-mono text-sm">04</span>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-cyan-100 mb-1">Auto QA + Human Coaching</h3>
+                    <p className="text-blue-200/60 text-sm">A high fidelity evaluation engine providing 100% interaction coverage to identify micro trends and powers peak performance.</p>
+                  </div>
+                </div>
+
+                <div className="flex gap-4">
+                  <div className="w-10 h-10 bg-blue-500/10 border border-blue-500/30 flex items-center justify-center shrink-0">
+                    <span className="text-cyan-400 font-mono text-sm">05</span>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-cyan-100 mb-1">Predictive WFM</h3>
+                    <p className="text-blue-200/60 text-sm">A forecasting engine that leverages historical and real time signals to anticipate demand and reduce the risk of under performance.</p>
+                  </div>
+                </div>
+
+                <div className="flex gap-4">
+                  <div className="w-10 h-10 bg-blue-500/10 border border-blue-500/30 flex items-center justify-center shrink-0">
+                    <span className="text-cyan-400 font-mono text-sm">06</span>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-cyan-100 mb-1">Continuous Micro Learning</h3>
+                    <p className="text-blue-200/60 text-sm">An iterative knowledge delivery system that pushes real time insights to the machine layer ensuring processes evolve at the speed of your operations.</p>
                   </div>
                 </div>
               </div>
-              <div className="mt-10">
+              <div className="mt-8">
                  <Link href="/services">
                   <Button className="bg-cyan-500 hover:bg-cyan-400 text-black font-bold px-8 py-6 rounded-none border-b-4 border-cyan-700 hover:border-cyan-600 active:border-0 active:translate-y-1 transition-all">
                     DEPLOY AUTOMATION <ArrowRight className="ml-2 w-5 h-5" />
