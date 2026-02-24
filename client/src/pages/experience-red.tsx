@@ -108,27 +108,68 @@ export default function ExperienceRed() {
 
             <div className="order-1 md:order-2 text-right">
               <h2 className="text-4xl font-heading font-bold text-white mb-6">The Human Element</h2>
-              <div className="space-y-8">
+              <div className="space-y-6">
                 <div className="flex gap-4 flex-row-reverse">
-                  <div className="w-12 h-12 bg-red-500/10 border border-red-500/30 flex items-center justify-center shrink-0 rounded-full">
-                    <span className="text-orange-400 font-bold">01</span>
+                  <div className="w-10 h-10 bg-red-500/10 border border-red-500/30 flex items-center justify-center shrink-0 rounded-full">
+                    <span className="text-orange-400 font-bold text-sm">01</span>
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-orange-100 mb-2">Nuance & Context</h3>
-                    <p className="text-red-200/60">Algorithms miss sarcasm, hesitation, and unstated needs. Our experts read between the lines.</p>
+                    <h3 className="text-lg font-bold text-orange-100 mb-1">Strategic Context</h3>
+                    <p className="text-red-200/60 text-sm">Human experts interpret the "why" to align actions with outcomes, transforming live intelligence into purposeful strategy that powers growth and brand loyalty.</p>
                   </div>
                 </div>
+
                 <div className="flex gap-4 flex-row-reverse">
-                  <div className="w-12 h-12 bg-red-500/10 border border-red-500/30 flex items-center justify-center shrink-0 rounded-full">
-                    <span className="text-orange-400 font-bold">02</span>
+                  <div className="w-10 h-10 bg-red-500/10 border border-red-500/30 flex items-center justify-center shrink-0 rounded-full">
+                    <span className="text-orange-400 font-bold text-sm">02</span>
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-orange-100 mb-2">Strategic Partnership</h3>
-                    <p className="text-red-200/60">We don't just execute tasks; we help you prioritize them. We're partners in your growth, not just processors.</p>
+                    <h3 className="text-lg font-bold text-orange-100 mb-1">Applied Wisdom</h3>
+                    <p className="text-red-200/60 text-sm">Thought leaders armed with real time intelligence, navigating high complexity tasks with nuanced judgement and oversight.</p>
+                  </div>
+                </div>
+
+                <div className="flex gap-4 flex-row-reverse">
+                  <div className="w-10 h-10 bg-red-500/10 border border-red-500/30 flex items-center justify-center shrink-0 rounded-full">
+                    <span className="text-orange-400 font-bold text-sm">03</span>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-orange-100 mb-1">Informed Intuition</h3>
+                    <p className="text-red-200/60 text-sm">Seasoned human expertise augmented by real time data, empowering high stakes decision with radical empathy.</p>
+                  </div>
+                </div>
+
+                <div className="flex gap-4 flex-row-reverse">
+                  <div className="w-10 h-10 bg-red-500/10 border border-red-500/30 flex items-center justify-center shrink-0 rounded-full">
+                    <span className="text-orange-400 font-bold text-sm">04</span>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-orange-100 mb-1">Behavioral Mentorship</h3>
+                    <p className="text-red-200/60 text-sm">Empathetic coaching that transforms automated insight into behavioral mastery.</p>
+                  </div>
+                </div>
+
+                <div className="flex gap-4 flex-row-reverse">
+                  <div className="w-10 h-10 bg-red-500/10 border border-red-500/30 flex items-center justify-center shrink-0 rounded-full">
+                    <span className="text-orange-400 font-bold text-sm">05</span>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-orange-100 mb-1">Operational Fluidity</h3>
+                    <p className="text-red-200/60 text-sm">The human agility to pivot in real time, translating predictive data into seamless execution that maintains service excellence through every surge.</p>
+                  </div>
+                </div>
+
+                <div className="flex gap-4 flex-row-reverse">
+                  <div className="w-10 h-10 bg-red-500/10 border border-red-500/30 flex items-center justify-center shrink-0 rounded-full">
+                    <span className="text-orange-400 font-bold text-sm">06</span>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-orange-100 mb-1">Adaptive Expertise</h3>
+                    <p className="text-red-200/60 text-sm">The human ability to synthesize micro learnings and apply to new unpredictable scenario ensuring agility in ever evolving landscape.</p>
                   </div>
                 </div>
               </div>
-              <div className="mt-10 flex justify-end">
+              <div className="mt-8 flex justify-end">
                  <Link href="/services">
                   <Button className="bg-orange-600 hover:bg-orange-500 text-white font-bold px-8 py-6 rounded-full shadow-[0_0_20px_rgba(234,88,12,0.3)] hover:shadow-[0_0_30px_rgba(234,88,12,0.5)] transition-all">
                     MEET YOUR TEAM <Heart className="ml-2 w-5 h-5" />
