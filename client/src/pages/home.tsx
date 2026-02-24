@@ -39,10 +39,10 @@ export default function Home() {
                 transition={{ duration: 0.4 }}
             >
                 <h2 className={`text-4xl md:text-6xl font-heading font-black mb-4 transition-colors duration-300 drop-shadow-2xl ${hoveredSide === 'blue' ? 'text-cyan-400' : 'text-gray-500'}`}>
-                    PURE<br/>VELOCITY
+                    INTELLIGENT<br/>EFFICIENCY
                 </h2>
                 <p className="text-gray-300 font-medium max-w-sm mb-8 drop-shadow-md bg-black/30 backdrop-blur-sm p-4 rounded-lg border border-white/5">
-                    The AI advantage. Speed, precision, and infinite scalability.
+                    Unmatched precision and infinite scale, near zero latency
                 </p>
                 <div className={`flex items-center text-cyan-400 font-mono text-sm tracking-widest transition-opacity duration-300 bg-black/50 px-4 py-2 rounded-full inline-flex border border-cyan-500/30 ${hoveredSide === 'blue' ? 'opacity-100' : 'opacity-0'}`}>
                     ENTER SYSTEM <ChevronRight className="ml-2 w-4 h-4 animate-pulse" />
@@ -65,10 +65,10 @@ export default function Home() {
                 transition={{ duration: 0.4 }}
             >
                 <h2 className={`text-4xl md:text-6xl font-heading font-black mb-4 transition-colors duration-300 drop-shadow-2xl ${hoveredSide === 'red' ? 'text-orange-500' : 'text-gray-500'}`}>
-                    RADICAL<br/>EMPATHY
+                    AMPLIFIED<br/>HUMAN
                 </h2>
                 <p className="text-gray-300 font-medium max-w-sm ml-auto mb-8 drop-shadow-md bg-black/30 backdrop-blur-sm p-4 rounded-lg border border-white/5">
-                    The human touch. Judgment, connection, and strategic insight.
+                    judgement, insight and Radical Empathy
                 </p>
                 <div className={`flex items-center justify-end text-orange-500 font-sans text-sm tracking-widest transition-opacity duration-300 bg-black/50 px-4 py-2 rounded-full inline-flex border border-orange-500/30 ${hoveredSide === 'red' ? 'opacity-100' : 'opacity-0'}`}>
                     CONNECT NOW <ChevronLeft className="ml-2 w-4 h-4 animate-pulse" />
