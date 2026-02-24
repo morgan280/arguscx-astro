@@ -50,8 +50,7 @@ export default function ExperienceRed() {
             </h1>
             
             <p className="text-xl md:text-2xl text-red-200/80 max-w-2xl ml-auto border-r-2 border-orange-500/50 pr-6 py-2">
-              Technology handles the data. We handle the nuance.
-              Strategic thinking, emotional intelligence, and the judgment only a human can provide.
+              WKM Neural architecture handles the data; amplified humans provide the nuance, blending AI speed with radical empathy and strategic judgement.
             </p>
           </motion.div>
         </div>
