@@ -50,8 +50,7 @@ export default function ExperienceBlue() {
             </h1>
             
             <p className="text-xl md:text-2xl text-blue-200/80 max-w-2xl border-l-2 border-cyan-500/50 pl-6 py-2">
-              Experience the raw power of WKM's neural architecture. 
-              Zero latency. Infinite scalability. The machine layer that never sleeps.
+              Powered by WKM’s Neural architecture , we deliver zero latency processing and infinite scalability. Our Machine layer never sleeps, so your business never stops
             </p>
           </motion.div>
         </div>
