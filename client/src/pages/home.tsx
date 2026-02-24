@@ -68,7 +68,7 @@ export default function Home() {
                     AMPLIFIED<br/>HUMAN
                 </h2>
                 <p className="text-gray-300 font-medium max-w-sm ml-auto mb-8 drop-shadow-md bg-black/30 backdrop-blur-sm p-4 rounded-lg border border-white/5">
-                    judgement, insight and Radical Empathy
+                    Judgement, insight and Radical Empathy
                 </p>
                 <div className={`flex items-center justify-end text-orange-500 font-sans text-sm tracking-widest transition-opacity duration-300 bg-black/50 px-4 py-2 rounded-full inline-flex border border-orange-500/30 ${hoveredSide === 'red' ? 'opacity-100' : 'opacity-0'}`}>
                     CONNECT NOW <ChevronLeft className="ml-2 w-4 h-4 animate-pulse" />
