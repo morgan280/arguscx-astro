@@ -1,5 +1,17 @@
 {
   "rewrites": [
+    { "source": "/why-argus", "destination": "/why-argus.html" },
+    { "source": "/experience-red", "destination": "/experience-red.html" },
+    { "source": "/experience-blue", "destination": "/experience-blue.html" },
     { "source": "/(.*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*\\.html)",
+      "headers": [
+        { "key": "Content-Type", "value": "text/html" }
+      ]
+    }
   ]
 }
+
