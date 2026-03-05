@@ -1,6 +1,7 @@
 {
-    "buildCommand": "npm run build",
-    "outputDirectory": "dist/client",  // Vite output path
-    "framework": "vite"
+    "buildCommand": "",
+    "installCommand": "npm install",
+    "outputDirectory": "dist/client",
+    "trailingSlash": true
   }
   
