@@ -15,7 +15,7 @@ export default function ExperienceBlue() {
           </a>
         </Link>
         <div className="text-xl font-bold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">
-          WKM / AUTOMATION
+          argusCX / AUTOMATION
         </div>
         <Link href="/contact">
           <Button variant="outline" className="border-blue-500/50 text-blue-300 hover:bg-blue-900/50 hover:text-blue-100">
@@ -50,7 +50,7 @@ export default function ExperienceBlue() {
             </h1>
             
             <p className="text-xl md:text-2xl text-blue-200/80 max-w-2xl border-l-2 border-cyan-500/50 pl-6 py-2">
-              Powered by WKM’s Neural architecture , we deliver zero latency processing and infinite scalability. Our Machine layer never sleeps, so your business never stops
+              Powered by argusCX’s Neural architecture , we deliver zero latency processing and infinite scalability. Our Machine layer never sleeps, so your business never stops
             </p>
           </motion.div>
         </div>

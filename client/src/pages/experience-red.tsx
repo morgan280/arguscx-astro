@@ -15,7 +15,7 @@ export default function ExperienceRed() {
           </a>
         </Link>
         <div className="text-xl font-bold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-orange-300">
-          WKM / HUMANITY
+          argusCX / HUMANITY
         </div>
         <Link href="/contact">
           <Button variant="outline" className="border-red-500/50 text-red-300 hover:bg-red-900/50 hover:text-red-100">
@@ -50,7 +50,7 @@ export default function ExperienceRed() {
             </h1>
             
             <p className="text-xl md:text-2xl text-red-200/80 max-w-2xl ml-auto border-r-2 border-orange-500/50 pr-6 py-2">
-              WKM Neural architecture handles the data; amplified humans provide the nuance, blending AI speed with radical empathy and strategic judgement.
+              argusCX Neural architecture handles the data; amplified humans provide the nuance, blending AI speed with radical empathy and strategic judgement.
             </p>
           </motion.div>
         </div>

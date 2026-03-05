@@ -90,7 +90,7 @@ export default function Home() {
          >
              <img 
                 src="/images/globe-split.png" 
-                alt="WKM Globe" 
+                alt="arguscx Globe" 
                 className="w-full h-full object-contain drop-shadow-[0_0_50px_rgba(255,255,255,0.1)]" 
              />
              
@@ -102,8 +102,8 @@ export default function Home() {
       </div>
 
       {/* Branding Overlay */}
-      <div className="absolute top-8 left-0 w-full text-center z-30 pointer-events-none">
-          <h1 className="text-2xl font-bold tracking-[0.5em] text-white/30">WKM</h1>
+      <div className="absolute top-8 left-0 w-full flex justify-center z-30 pointer-events-none">
+          <img src="/images/arguscx-logo-transparent.png" alt="arguscx" className="h-[3.575rem] w-auto bg-transparent" />
       </div>
       
       <div className="absolute bottom-8 left-0 w-full text-center z-30 pointer-events-none">

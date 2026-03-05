@@ -11,15 +11,18 @@ export default function Navbar() {
   const navLinks = [
     { name: "Home", href: "/" },
     { name: "Services", href: "/services" },
-    { name: "How It Works", href: "/#how-it-works" },
+    { name: "Why Argus", href: "/why-argus" },
+    { name: "Technology", href: "/technology" },
+    { name: "Industries Served", href: "/industries" },
+    { name: "About Us", href: "/about" },
   ];
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <Link href="/">
-          <a className="flex items-center space-x-2 font-bold text-2xl font-heading tracking-tighter">
-            <span className="text-primary">WKM</span>
+          <a className="flex items-center">
+            <img src="/images/arguscx-logo-transparent.png" alt="arguscx" className="h-[3.34rem] w-auto bg-transparent" />
           </a>
         </Link>
 
@@ -35,8 +38,8 @@ export default function Navbar() {
               </a>
             </Link>
           ))}
-          <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold rounded-full px-6">
-            Get Started Free
+          <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold rounded-full px-6" asChild>
+            <Link href="/get-started">Get Started Free</Link>
           </Button>
         </div>
 
@@ -61,7 +64,9 @@ export default function Navbar() {
               </a>
             </Link>
           ))}
-          <Button className="w-full bg-primary rounded-full">Get Started Free</Button>
+          <Button className="w-full bg-primary rounded-full" asChild>
+            <Link href="/get-started" onClick={() => setIsOpen(false)}>Get Started Free</Link>
+          </Button>
         </div>
       )}
     </nav>
