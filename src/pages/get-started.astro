@@ -1,0 +1,8 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import mainHtml from "../layouts/partials/get-started-main.html?raw";
+---
+
+<BaseLayout title="Book a Strategy Call" description="Schedule a strategy call with ArgusCX." canonicalPath="/get-started">
+  <div set:html={mainHtml} />
+</BaseLayout>

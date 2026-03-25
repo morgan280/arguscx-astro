@@ -1,0 +1,54 @@
+---
+import notifHtml from "./partials/notif.html?raw";
+import navHtml from "./partials/nav.html?raw";
+import footerHtml from "./partials/footer.html?raw";
+
+type Props = {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  /** Home page: full-bleed globe UI without shared chrome */
+  plainBody?: boolean;
+};
+
+const { title, description, canonicalPath, plainBody = false } = Astro.props;
+const canonical = canonicalPath ? `https://arguscx.com${canonicalPath}` : undefined;
+const pageTitle = title.includes("|") ? title : `${title} | ArgusCX`;
+---
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    {description ? <meta name="description" content={description} /> : null}
+    {canonical ? <link rel="canonical" href={canonical} /> : null}
+    <link rel="icon" href="/images/arguscx-logo-transparent.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" crossorigin href="/assets/index-0_gEKePg.css" />
+    <link rel="stylesheet" href="/assets/inner-pages-dark.css" />
+    <link rel="stylesheet" href="/assets/animations.css" />
+    <slot name="head" />
+  </head>
+  <body class="min-h-screen antialiased">
+    {
+      plainBody ? (
+        <slot />
+      ) : (
+        <>
+          <span style="display:contents" set:html={notifHtml} />
+          <div class="min-h-screen bg-background font-sans antialiased">
+            <span style="display:contents" set:html={navHtml} />
+            <slot />
+            <span style="display:contents" set:html={footerHtml} />
+          </div>
+        </>
+      )
+    }
+  </body>
+</html>

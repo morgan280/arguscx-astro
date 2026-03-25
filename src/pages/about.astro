@@ -1,0 +1,8 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import mainHtml from "../layouts/partials/about-main.html?raw";
+---
+
+<BaseLayout title="About Us" description="Mission, values, and the ArgusCX story." canonicalPath="/about">
+  <div set:html={mainHtml} />
+</BaseLayout>

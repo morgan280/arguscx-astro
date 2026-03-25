@@ -1,0 +1,8 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import mainHtml from "../layouts/partials/services-main.html?raw";
+---
+
+<BaseLayout title="Services" description="Precision automation, purposeful strategy." canonicalPath="/services">
+  <div set:html={mainHtml} />
+</BaseLayout>

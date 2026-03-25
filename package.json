@@ -12,5 +12,13 @@
     "astro": "^6.0.8",
     "react": "^19.2.4",
     "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@replit/vite-plugin-runtime-error-modal": "^0.0.6",
+    "@tailwindcss/vite": "^4.2.2",
+    "autoprefixer": "^10.4.27",
+    "cheerio": "^1.2.0",
+    "postcss": "^8.5.8",
+    "puppeteer": "^24.40.0"
   }
 }

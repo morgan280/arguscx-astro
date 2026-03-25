@@ -107,7 +107,7 @@ def main():
         ),
         (
             'f.jsxs("div",{className:"text-center mb-12",children:[f.jsx("h1",{className:"text-4xl md:text-5xl font-heading font-bold mb-4",children:"Get Started Free"}),f.jsx("p",{className:"text-xl text-muted-foreground",children:"Enter your details and we\u2019ll be in touch soon."})]})',
-            'f.jsxs("div",{className:"text-center mb-12 reveal reveal-hero",children:[f.jsx("h1",{className:"text-4xl md:text-5xl font-heading font-bold mb-4",children:"Get Started Free"}),f.jsx("p",{className:"text-xl text-muted-foreground reveal reveal-hero reveal-delay-1",children:"Enter your details and we\u2019ll be in touch soon."})]})',
+            'f.jsxs("div",{className:"text-center mb-12 reveal reveal-hero",children:[f.jsx("h1",{className:"text-4xl md:text-5xl font-heading font-bold mb-4",children:"Book a Strategy Call"}),f.jsx("p",{className:"text-xl text-muted-foreground reveal reveal-hero reveal-delay-1",children:"Enter your details and we\u2019ll be in touch soon."})]})',
         ),
         (
             'f.jsxs(sa,{children:[f.jsxs(Hl,{children:[f.jsx(Pl,{children:"Your information"})',
@@ -119,7 +119,7 @@ def main():
         ),
         (
             'f.jsxs(de.div,{className:"mt-20 rounded-2xl border border-border bg-muted/30 py-12 px-6 text-center",initial:{opacity:0,y:20},whileInView:{opacity:1,y:0},viewport:{once:!0},transition:{duration:.5},children:[f.jsx("p",{className:"text-muted-foreground mb-6",children:"Ready to elevate CX in your industry?"}),f.jsx(st,{asChild:!0,className:"rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-white border-0 shadow-none",size:"lg",children:f.jsxs(Re,{href:"/get-started",children:["Get Started Free ",f.jsx(Ai,{className:"ml-2 w-4 h-4"})]})})]})',
-            'f.jsxs(de.div,{className:"mt-20 rounded-2xl border border-white/10 bg-gradient-to-br from-cyan-950/40 to-blue-950/40 py-12 px-6 text-center reveal",initial:{opacity:0,y:20},whileInView:{opacity:1,y:0},viewport:{once:!0},transition:{duration:.5},children:[f.jsx("p",{className:"text-muted-foreground mb-6 reveal reveal-delay-1",children:"Ready to elevate CX in your industry?"}),f.jsx(st,{asChild:!0,className:"rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-white border-0 shadow-none reveal reveal-delay-2",size:"lg",children:f.jsxs(Re,{href:"/get-started",children:["Get Started Free ",f.jsx(Ai,{className:"ml-2 w-4 h-4"})]})})]})',
+            'f.jsxs(de.div,{className:"mt-20 rounded-2xl border border-white/10 bg-gradient-to-br from-cyan-950/40 to-blue-950/40 py-12 px-6 text-center reveal",initial:{opacity:0,y:20},whileInView:{opacity:1,y:0},viewport:{once:!0},transition:{duration:.5},children:[f.jsx("p",{className:"text-muted-foreground mb-6 reveal reveal-delay-1",children:"Ready to elevate CX in your industry?"}),f.jsx(st,{asChild:!0,className:"rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-white border-0 shadow-none reveal reveal-delay-2",size:"lg",children:f.jsxs(Re,{href:"/get-started",children:["Book a Strategy Call ",f.jsx(Ai,{className:"ml-2 w-4 h-4"})]})})]})',
         ),
         (
             'f.jsxs("div",{className:"p-5 rounded-xl border bg-card text-center",children:[f.jsx(zd,{className:"w-8 h-8 text-primary mx-auto mb-3"}),f.jsx("h3",{className:"font-heading font-semibold mb-2",children:"Clarity"})',

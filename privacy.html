@@ -71,5 +71,93 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 </script>
+    <script>
+(function () {
+  function scrollTopNow() {
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener("pageshow", scrollTopNow);
+
+  var _pushState = history.pushState;
+  history.pushState = function () {
+    var r = _pushState.apply(this, arguments);
+    scrollTopNow();
+    return r;
+  };
+
+  var _replaceState = history.replaceState;
+  history.replaceState = function () {
+    var r = _replaceState.apply(this, arguments);
+    scrollTopNow();
+    return r;
+  };
+
+  window.addEventListener("popstate", scrollTopNow);
+})();
+    </script>
+    <script>
+(function () {
+  var RELOAD_ROUTES = [
+    "/",
+    "/services",
+    "/about",
+    "/technology",
+    "/industries",
+    "/why",
+    "/why-argus",
+    "/contact",
+    "/get-started",
+    "/careers",
+    "/privacy",
+    "/terms",
+    "/thank-you",
+    "/experience-blue",
+    "/experience-red"
+  ];
+
+  function normalizePath(href) {
+    if (!href) return "";
+    var h = href.split("#")[0].split("?")[0];
+    h = h.replace(/\.html$/i, "");
+    h = h.replace(/\/+$/g, "");
+    return h === "" ? "/" : h;
+  }
+
+  function shouldForceFullReload(href) {
+    if (!href) return false;
+    var h = href.trim();
+    if (!h || h[0] === "#") return false;
+
+    // Ignore external links (http:, mailto:, etc.)
+    if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(h)) return false;
+
+    // Support relative paths like "services.html"
+    if (h[0] !== "/") h = "/" + h;
+
+    var path = normalizePath(h);
+    return RELOAD_ROUTES.indexOf(path) !== -1;
+  }
+
+  document.addEventListener(
+    "click",
+    function (e) {
+      var target = e.target;
+      if (!target || !target.closest) return;
+
+      var a = target.closest("a[href]");
+      if (!a) return;
+
+      var href = a.getAttribute("href");
+      if (!shouldForceFullReload(href)) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+      window.location.href = href;
+    },
+    true
+  );
+})();
+</script>
   </body>
 </html>

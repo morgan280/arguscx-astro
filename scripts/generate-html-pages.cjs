@@ -10,6 +10,7 @@ const path = require("path");
 const BASE = "https://arguscx.com";
 const OG_IMAGE = `${BASE}/images/arguscx-logo-transparent.png`;
 const OUT_DIR = path.resolve(__dirname, "..", "dist", "public");
+const ROOT_DIR = path.resolve(__dirname, "..");
 
 const PAGES = [
   {
@@ -66,6 +67,14 @@ const PAGES = [
     description:
       "Contact argusCX. Get in touch for BPO and customer experience solutions. We'll get back to you shortly.",
     keywords: "argusCX, contact, get started, BPO, customer experience, support",
+  },
+  {
+    file: "get-started.html",
+    canonical: "https://arguscx.com/get-started.html",
+    title: "Book a Strategy Call",
+    description:
+      "Get started with argusCX. Tell us about your needs and we'll reach out to build your hybrid AI + human team.",
+    keywords: "argusCX, get started, BPO, customer experience, contact, signup",
   },
   {
     file: "careers.html",
@@ -239,27 +248,100 @@ function patchIndexHomeSeo(html) {
     out,
     "argusCX — The Unified Operating System for Work"
   );
+
+  // If the server ever serves index.html for a "*.html" URL (cache/rewrite edge-case),
+  // normalize to the clean route so the correct static shell rewrite can apply.
+  // Example: /services.html -> /services
+  if (!out.includes("normalize to the clean route")) {
+    const redirectScript =
+      `\n    <script>\n` +
+      `(function () {\n` +
+      `  // normalize to the clean route\n` +
+      `  var p = window.location && window.location.pathname;\n` +
+      `  if (p && p !== "/index.html" && /\\.html$/i.test(p)) {\n` +
+      `    window.location.replace(p.replace(/\\.html$/i, ""));\n` +
+      `  }\n` +
+      `})();\n` +
+      `</script>\n`;
+
+    // Insert right after the root mount so it runs early.
+    out = out.replace(
+      /<div id="root"><\/div>/i,
+      `<div id="root"></div>${redirectScript}`
+    );
+  }
   return out;
+}
+
+function copyFileIfExists(fromAbs, toAbs) {
+  if (!fs.existsSync(fromAbs)) return false;
+  fs.mkdirSync(path.dirname(toAbs), { recursive: true });
+  fs.copyFileSync(fromAbs, toAbs);
+  return true;
+}
+
+function copyDirRecursive(fromAbs, toAbs) {
+  if (!fs.existsSync(fromAbs)) return false;
+  const stat = fs.statSync(fromAbs);
+  if (!stat.isDirectory()) return false;
+  fs.mkdirSync(toAbs, { recursive: true });
+  for (const entry of fs.readdirSync(fromAbs, { withFileTypes: true })) {
+    const src = path.join(fromAbs, entry.name);
+    const dst = path.join(toAbs, entry.name);
+    if (entry.isDirectory()) {
+      copyDirRecursive(src, dst);
+    } else if (entry.isFile()) {
+      fs.copyFileSync(src, dst);
+    }
+  }
+  return true;
 }
 
 function main() {
   const indexPath = path.join(OUT_DIR, "index.html");
-  if (!fs.existsSync(indexPath)) {
-    console.error(
-      "Run after build: dist/public/index.html not found. Run: vite build"
-    );
-    process.exit(1);
-  }
+  if (!fs.existsSync(OUT_DIR)) fs.mkdirSync(OUT_DIR, { recursive: true });
 
-  const rawTemplate = fs.readFileSync(indexPath, "utf8");
+  // Prefer dist/public/index.html (vite output). If missing (e.g., astro build),
+  // fall back to the repo-root index.html so `dist/public` can still be served.
+  const templateIndexPath = fs.existsSync(indexPath)
+    ? indexPath
+    : path.join(ROOT_DIR, "index.html");
+
+  const rawTemplate = fs.readFileSync(templateIndexPath, "utf8");
   const indexHtml = patchIndexHomeSeo(rawTemplate);
   fs.writeFileSync(indexPath, indexHtml);
   console.log("Patched dist/public/index.html (home SEO + JSON-LD + H1)");
 
-  if (!fs.existsSync(OUT_DIR)) fs.mkdirSync(OUT_DIR, { recursive: true });
+  // Ensure static assets exist in dist/public for local serving and Vercel output.
+  // - images/ is referenced by pages and OG tags
+  // - inner-pages-dark.css is referenced by dist/public/*.html (legacy)
+  // - assets/ contains the built JS/CSS bundles when not produced by a build step
+  copyDirRecursive(path.join(ROOT_DIR, "assets"), path.join(OUT_DIR, "assets"));
+  copyDirRecursive(path.join(ROOT_DIR, "images"), path.join(OUT_DIR, "images"));
+  copyFileIfExists(
+    path.join(ROOT_DIR, "public", "inner-pages-dark.css"),
+    path.join(OUT_DIR, "inner-pages-dark.css")
+  );
+
+  // Experience pages are static HTML routes (not generated from index.html).
+  copyFileIfExists(
+    path.join(ROOT_DIR, "experience-red.html"),
+    path.join(OUT_DIR, "experience-red.html")
+  );
+  copyFileIfExists(
+    path.join(ROOT_DIR, "experience-blue.html"),
+    path.join(OUT_DIR, "experience-blue.html")
+  );
 
   for (const page of PAGES) {
-    let outHtml = replaceMeta(templateForSubpages(rawTemplate), page);
+    // Use the repo-root HTML shell for each page so its hero/background/scripts
+    // are preserved in `dist/public/*` (important for first-load correctness).
+    const pageTemplatePath = path.resolve(__dirname, "..", page.file);
+    const pageTemplate = fs.existsSync(pageTemplatePath)
+      ? fs.readFileSync(pageTemplatePath, "utf8")
+      : templateForSubpages(rawTemplate);
+
+    let outHtml = replaceMeta(pageTemplate, page);
     outHtml = ensureCanonical(outHtml, page.canonical);
     outHtml = ensureOgImageAbsolute(outHtml);
     outHtml = ensureFaviconLogo(outHtml);

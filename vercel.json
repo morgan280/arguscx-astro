@@ -1,5 +1,16 @@
 {
   "rewrites": [
+    { "source": "/thank-you", "destination": "/thank-you.html" },
+    { "source": "/services", "destination": "/services.html" },
+    { "source": "/services/", "destination": "/services.html" },
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/technology", "destination": "/technology.html" },
+    { "source": "/industries", "destination": "/industries.html" },
+    { "source": "/contact", "destination": "/contact.html" },
+    { "source": "/get-started", "destination": "/get-started.html" },
+    { "source": "/careers", "destination": "/careers.html" },
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/terms", "destination": "/terms.html" },
     { "source": "/why-argus", "destination": "/why-argus.html" },
     { "source": "/experience-red", "destination": "/experience-red.html" },
     { "source": "/experience-blue", "destination": "/experience-blue.html" },

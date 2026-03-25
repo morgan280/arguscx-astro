@@ -1,0 +1,8 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import mainHtml from "../layouts/partials/industries-main.html?raw";
+---
+
+<BaseLayout title="Industries" description="Industry solutions for CX and operations." canonicalPath="/industries">
+  <div set:html={mainHtml} />
+</BaseLayout>

@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import homeHtml from "../layouts/partials/index-main.html?raw";
+---
+
+<BaseLayout
+  title="Home | ArgusCX"
+  description="ArgusCX: AI + human expertise for BPO and customer experience. Human-agent teaming for contact center and back-office."
+  canonicalPath="/"
+  plainBody={true}
+>
+  <div set:html={homeHtml} />
+</BaseLayout>

@@ -30,6 +30,17 @@
     <h1 class="sr-only">argusCX — The Unified Operating System for Work</h1>
     <div id="root"></div>
     <script>
+(function () {
+  // If the server ever serves index.html for a "*.html" URL (cache/rewrite edge-case),
+  // normalize to the clean route so the correct static shell rewrite can apply.
+  // Example: /services.html -> /services
+  var p = window.location && window.location.pathname;
+  if (p && p !== "/index.html" && /\.html$/i.test(p)) {
+    window.location.replace(p.replace(/\.html$/i, ""));
+  }
+})();
+</script>
+    <script>
 document.addEventListener("click", function(e) {
   var el = e.target.closest("div, a, button");
   if (!el) return;
@@ -44,5 +55,96 @@ document.addEventListener("click", function(e) {
   }
 });
 </script>
+    <script>
+(function () {
+  var RELOAD_ROUTES = [
+    "/",
+    "/services",
+    "/about",
+    "/technology",
+    "/industries",
+    "/why",
+    "/why-argus",
+    "/contact",
+    "/get-started",
+    "/careers",
+    "/privacy",
+    "/terms",
+    "/thank-you",
+    "/experience-blue",
+    "/experience-red"
+  ];
+
+  function normalizePath(href) {
+    if (!href) return "";
+    var h = href.split("#")[0].split("?")[0];
+    h = h.replace(/\.html$/i, "");
+    h = h.replace(/\/+$/g, "");
+    return h === "" ? "/" : h;
+  }
+
+  function shouldForceFullReload(href) {
+    if (!href) return false;
+    var h = href.trim();
+    if (!h || h[0] === "#") return false;
+
+    // Ignore external links (http:, mailto:, etc.)
+    if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(h)) return false;
+
+    // Support relative paths like "services.html"
+    if (h[0] !== "/") h = "/" + h;
+
+    var path = normalizePath(h);
+    return RELOAD_ROUTES.indexOf(path) !== -1;
+  }
+
+  document.addEventListener(
+    "click",
+    function (e) {
+      var target = e.target;
+      if (!target || !target.closest) return;
+
+      var a = target.closest("a[href]");
+      if (!a) return;
+
+      var href = a.getAttribute("href");
+      if (!shouldForceFullReload(href)) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+      window.location.href = href;
+    },
+    true
+  );
+})();
+</script>
+    <script>
+(function () {
+  function scrollTopNow() {
+    window.scrollTo(0, 0);
+  }
+
+  // Handles back/forward cache restores
+  window.addEventListener("pageshow", scrollTopNow);
+
+  // Handles SPA route changes
+  var _pushState = history.pushState;
+  history.pushState = function () {
+    var r = _pushState.apply(this, arguments);
+    scrollTopNow();
+    return r;
+  };
+
+  var _replaceState = history.replaceState;
+  history.replaceState = function () {
+    var r = _replaceState.apply(this, arguments);
+    scrollTopNow();
+    return r;
+  };
+
+  // Handles back/forward navigation
+  window.addEventListener("popstate", scrollTopNow);
+})();
+    </script>
   </body>
 </html>

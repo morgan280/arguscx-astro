@@ -1,0 +1,8 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import mainHtml from "../layouts/partials/why-argus-main.html?raw";
+---
+
+<BaseLayout title="Why Argus" description="Why choose ArgusCX for human-agent teaming." canonicalPath="/why-argus">
+  <div set:html={mainHtml} />
+</BaseLayout>
