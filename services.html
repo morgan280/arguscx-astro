@@ -1,28 +1,111 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Services | ArgusCX</title>
-    <meta name="description" content="Smarter services, better results. Administrative support, customer support, marketing, bookkeeping, and project management with AI + human experts." />
+    <meta name="description" content="Precision automation, purposeful strategy. Administrative support, customer support, marketing, bookkeeping, and project management with AI + human experts." />
     <meta name="keywords" content="argusCX, services, BPO, administrative support, customer support, marketing, bookkeeping, project management" />
     <meta property="og:title" content="Services | ArgusCX" />
-    <meta property="og:description" content="Smarter services, better results. AI + human experts for admin, customer support, marketing, and more." />
+    <meta property="og:description" content="Precision automation, purposeful strategy. AI + human experts for admin, customer support, marketing, and more." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://arguscx-site.vercel.app/logo-arguscx.png" />
-    <meta property="og:url" content="https://arguscx-site.vercel.app/services" />
+    <meta property="og:image" content="https://arguscx.com/images/arguscx-logo-transparent.png" />
+    <meta property="og:url" content="https://arguscx.com/services.html" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Services | ArgusCX" />
-    <meta name="twitter:description" content="Smarter services, better results. AI + human experts." />
-    <meta name="twitter:image" content="https://arguscx-site.vercel.app/logo-arguscx.png" />
-    <link rel="icon" href="/logo-arguscx.png" />
+    <meta name="twitter:description" content="Precision automation, purposeful strategy. AI + human experts." />
+    <meta name="twitter:image" content="https://arguscx.com/images/arguscx-logo-transparent.png" />
+    <link rel="canonical" href="https://arguscx.com/services.html" />
+    <link rel="icon" href="/images/arguscx-logo-transparent.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script type="module" crossorigin src="/assets/index-DuTVTINJ.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-0_gEKePg.css">
+    
+    <style>
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal.reveal-hero {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+}
+.hero-grid {
+  position: relative;
+  overflow: hidden;
+}
+.hero-grid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(0, 191, 255, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(242, 125, 47, 0.06) 0%, transparent 50%),
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+  animation: gridPulse 8s ease-in-out infinite;
+  z-index: 0;
+}
+.hero-grid > * { position: relative; z-index: 1; }
+@keyframes gridPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+</style>
   </head>
   <body>
     <div id="root"></div>
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+  let observer = null;
+  if ('IntersectionObserver' in window) {
+    observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+  }
+
+  const observed = new WeakSet();
+
+  function attachReveal(el) {
+    if (observed.has(el)) return;
+    observed.add(el);
+    if (observer) {
+      observer.observe(el);
+    } else {
+      el.classList.add('visible');
+    }
+  }
+
+  function scanReveals() {
+    document.querySelectorAll('.reveal').forEach(attachReveal);
+  }
+
+  scanReveals();
+  const root = document.getElementById('root');
+  if (root) {
+    new MutationObserver(scanReveals).observe(root, { childList: true, subtree: true });
+  }
+
+  setTimeout(() => {
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
+  }, 3000);
+});
+</script>
   </body>
 </html>
